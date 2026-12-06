@@ -1,4 +1,4 @@
-import { kveld, praktisk, programFast, programTyper, aktiviteter, meny, par } from '../content.js';
+import { kveld, praktisk, programFast, programTyper, aktiviteter, par } from '../content.js';
 import { coupleName, mapUrl, timeKey, plural } from '../util.js';
 import { Icon, Garland, Sparkle, Ornament } from './Icons.jsx';
 import Snow from './Snow.jsx';
@@ -43,7 +43,7 @@ export function Hero() {
         <p className="invite__welcome">{kveld.velkomst}</p>
         <div className="invite__actions">
           <a className="btn btn--light" href="/planlegging">Svar på invitasjonen</a>
-          <a className="btn btn--ghost" href="#program">Se kvelden</a>
+          <a className="btn btn--ghost" href="/planlegging#forslag">Foreslå hva vi skal gjøre</a>
         </div>
         <Bow className="invite__bow" />
       </div>
@@ -117,59 +117,6 @@ function Program({ forslag }) {
   );
 }
 
-function Mat({ forslag }) {
-  const mat = (forslag || []).filter((f) => f.type === 'mat');
-  const valgt = mat.filter((f) => f.valgt).sort((a, b) => timeKey(a.tid).localeCompare(timeKey(b.tid)));
-  const populære = mat.filter((f) => !f.valgt && votes(f) > 0).sort((a, b) => votes(b) - votes(a)).slice(0, 3);
-  const showIdeas = valgt.length === 0;
-
-  return (
-    <section className="section" aria-labelledby="mat">
-      <div className="wrap">
-        <SectionHead id="mat" title="Mat og drikke">{meny.ingress}</SectionHead>
-        <div className={`card menu ${showIdeas ? 'menu--draft' : ''}`}>
-          <p className="menu__stamp">{showIdeas ? 'Idéer, ikke bestemt' : 'På bordet så langt'}</p>
-          <ul>
-            {showIdeas
-              ? meny.ideer.map((r) => (
-                <li key={r.navn}>
-                  <h3>{r.navn}</h3>
-                  {r.tekst && <p>{r.tekst}</p>}
-                </li>
-              ))
-              : valgt.map((f) => (
-                <li key={f.id}>
-                  <h3>{f.tittel}</h3>
-                  {f.tekst && <p>{f.tekst}</p>}
-                </li>
-              ))}
-          </ul>
-          {populære.length > 0 && (
-            <div className="menu__votes">
-              <p>Flest stjerner blant forslagene:</p>
-              <ul>
-                {populære.map((f) => (
-                  <li key={f.id}>
-                    {f.tittel} <span><Icon name="stjerne" size={13} /> {votes(f)}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </div>
-        <div className="section__cta">
-          <a className="btn" href="/planlegging#forslag">
-            <Icon name="bestikk" size={18} /> Foreslå mat eller drikke
-          </a>
-        </div>
-        <p className="menu__note">
-          {meny.allergiNotat} <a href="/planlegging#svar">Gå til påmeldingen.</a>
-        </p>
-      </div>
-    </section>
-  );
-}
-
 export default function InfoPage({ rsvps, forslag, heroKey, onShowLetter }) {
   const kart = mapUrl(praktisk.adresse);
   return (
@@ -215,6 +162,11 @@ export default function InfoPage({ rsvps, forslag, heroKey, onShowLetter }) {
                   <dd>{praktisk.drikke}</dd>
                 </div>
                 <div className="fact">
+                  <Icon name="pepperkake" />
+                  <dt>Til å bite i</dt>
+                  <dd>{praktisk.mat}</dd>
+                </div>
+                <div className="fact">
                   <Icon name="veske" />
                   <dt>Ta med</dt>
                   <dd>{praktisk.taMed}</dd>
@@ -243,8 +195,6 @@ export default function InfoPage({ rsvps, forslag, heroKey, onShowLetter }) {
             </ul>
           </div>
         </section>
-
-        <Mat forslag={forslag} />
 
         <section className="section" aria-labelledby="gjester">
           <div className="wrap">
