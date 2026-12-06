@@ -29,7 +29,7 @@ export const praktisk = {
   // Kartlenke og kalenderfil vises automatisk når adressen er fylt ut.
   // De tre punktene under eventyret i «Praktisk».
   drikke: 'Ta med det dere har lyst til å drikke, enten det er gløgg, rødvin eller brus. Vi stiller med glass og korketrekker, og lover å ikke blande noe i glitterlimet.',
-  mat: 'Det blir ingen middag, men vi setter frem snacks og småplukk. Har dere lyst til å ta med noe godt, eller har et ønske, er dere hjertelig velkomne.',
+  mat: 'Vi setter frem snacks og småplukk. Har dere lyst til å ta med noe godt, eller har et ønske, er dere hjertelig velkomne.',
   taMed: 'Godt humør, og gjerne en idé til hva vi skal finne på. Legg den inn under Planlegging, så stemmer vi over forslagene sammen.',
 };
 
