@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useLive } from './useLive.js';
-import { aktiviteter, meny, programTyper, par } from '../content.js';
+import { aktiviteter, programTyper, par } from '../content.js';
 import { nameOf, newId, plural } from '../util.js';
 import { Icon, Sparkle } from '../components/Icons.jsx';
 
@@ -107,10 +107,9 @@ export default function Program({ docs, me, store }) {
       .catch((err) => setError(err.message));
   };
 
-  // Hurtigvalg: verkstedidéer og mat-idéer som ikke er foreslått ennå.
+  // Hurtigvalg: verkstedidéer som ikke er foreslått ennå.
   const ideas = [
     ...aktiviteter.map((a) => ({ tittel: a.tittel, tekst: a.tekst, ikon: a.ikon, type: 'verksted' })),
-    ...meny.ideer.map((m) => ({ tittel: m.navn, tekst: m.tekst, ikon: 'bestikk', type: 'mat' })),
   ].filter((a) => !existing.has(a.tittel.toLowerCase()));
 
   return (

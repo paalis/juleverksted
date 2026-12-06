@@ -24,25 +24,26 @@ export const praktisk = {
   adresse: 'Huldervegen 65',
   // Eventyraktig veibeskrivelse ut fra nabogatene. Vises under adressen.
   veibeskrivelse:
-    'Det var en gang et juleverksted som lå så langt inne i eventyret at selv nissen måtte spørre om veien. På veien møter dere kjente fjes: Bukkene Bruse trasker forbi, Tyrihans har en morsom historie, og trollene i Trollsvingen er overraskende hyggelige i desember. Spør Askeladden, han finner alltid frem. Huldra holder til i Huldervegen 65, der det lyser i vinduene og gløggen står klar. Snipp, snapp, snute, så er dere ute (av bilen).',
+    'Det var en gang et juleverksted som lå så langt inne i eventyret at selv nissen måtte spørre om veien. På veien møter dere kjente fjes: Bukkene Bruse trasker forbi, Tyrihans har en morsom historie, og trollene i Trollsvingen er overraskende hyggelige i desember. Spør Askeladden, han finner alltid frem. Huldra holder til i Huldervegen 65, der det lyser i vinduene og snacksen står klar. Snipp, snapp, snute, så er dere ute (av bilen).',
   adresseNotat: 'Ring på, så åpner vi.',
   // Kartlenke og kalenderfil vises automatisk når adressen er fylt ut.
-  // Om drikke. Vises øverst i «Praktisk».
-  drikke: 'Det blir gløgg og rødvin, og noe alkoholfritt til sjåførene. Erfaringen tilsier at kransene blir penere for hvert glass, i hvert fall i våre egne øyne.',
-  taMed: 'Bare dere selv og godt humør. Har dere krysset av for noe under «Hvem tar med hva», så ta med det også.',
+  // De tre punktene under eventyret i «Praktisk».
+  drikke: 'Ta med det dere har lyst til å drikke, enten det er gløgg, rødvin eller brus. Vi stiller med glass og korketrekker, og lover å ikke blande noe i glitterlimet.',
+  mat: 'Det blir ingen middag, men vi setter frem snacks og småplukk. Har dere lyst til å ta med noe godt, eller har et ønske, er dere hjertelig velkomne.',
+  taMed: 'Godt humør, og gjerne en idé til hva vi skal finne på. Legg den inn under Planlegging, så stemmer vi over forslagene sammen.',
 };
 
 // Programmet er ikke spikret: gjestene foreslår og stemmer under Planlegging.
 // Her står bare det som ligger fast. Forslag som krysses av som «med i programmet»
 // legges inn i tidslinjen automatisk, sortert etter klokkeslett.
 export const programFast = [
-  { tid: '19.00', tittel: 'Vi tar imot dere', tekst: 'Gløgg med og uten alkohol, mandler og rosiner.' },
+  { tid: '19.00', tittel: 'Vi tar imot dere', tekst: 'Ta med det dere vil drikke, så har vi snacks på bordet.' },
 ];
 
 // Typer programforslag (brukes i skjemaet og som merkelapp).
 export const programTyper = [
   { id: 'verksted', tekst: 'Verksted' },
-  { id: 'mat', tekst: 'Mat og drikke' },
+  { id: 'mat', tekst: 'Snacks og drikke' },
   { id: 'kos', tekst: 'Aktivitet/lek' },
   { id: 'annet', tekst: 'Annet' },
 ];
@@ -67,19 +68,6 @@ export const aktiviteter = [
   },
 ];
 
-// Maten er like uskrevet som programmet. Dette er bare idéer: gjestene foreslår og
-// stemmer under Planlegging (type «Mat og drikke»), og det som velges vises på forsiden.
-export const meny = {
-  ingress: 'Menyen er like uskrevet som programmet. Her er noen idéer å tygge på. Foreslå gjerne egne, og stem frem favorittene.',
-  ideer: [
-    { navn: 'Gløgg og pepperkaker', tekst: 'Klassikeren som får hendene i gang.' },
-    { navn: 'Ribbe eller nøttestek', tekst: 'Eller noe helt annet, hvis dere heller vil ha det.' },
-    { navn: 'Fingermat mens vi jobber', tekst: 'Noe man kan spise med glitter på fingrene.' },
-    { navn: 'Riskrem', tekst: 'Med rød saus, og én mandel til den heldige.' },
-    { navn: 'Kaffe og sju slag', tekst: 'Eller tre slag og god samvittighet.' },
-  ],
-  allergiNotat: 'Allergier og preferanser skriver dere i påmeldingen, så tar vi hensyn uansett hva vi ender opp med.',
-};
 
 // Gjestelisten (bare fornavn, siden er åpen for alle med lenken). «id» brukes i databasen. Ikke endre id etter at folk har svart.
 export const par = [
@@ -91,14 +79,13 @@ export const par = [
 
 // Forslag i «Hvem tar med hva». Gjestene kan legge til flere selv.
 export const taMedForslag = [
-  'Gløgg (alkoholfri)',
-  'Mandler og rosiner',
+  'Drikke til deling',
+  'Snacks til bordet',
   'Ekstra limpistol',
   'Godteri til pepperkakehus',
   'Gran og mose til kransene',
-  'Stearinlys til kransene',
-  'Småkaker til kaffen',
-];
+  'Stearinlys',
+]
 
 // Avstemminger (valgfritt). Tom liste skjuler seksjonen. Hvert par har én stemme.
 // (Programmet stemmes over for seg, under «Programforslag».)

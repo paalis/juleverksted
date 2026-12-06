@@ -1089,3 +1089,4 @@ main { display: block; }
   .tale__side--l svg:last-child, .tale__side--r svg:first-child { transform: rotate(5deg); }
 }
 .wrap--ticket { max-width: calc(52rem + 2 * var(--gutter)); }
+@media (min-width: 60em) { .ticket__body.facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 2rem; } }
