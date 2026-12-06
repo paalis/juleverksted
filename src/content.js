@@ -62,11 +62,8 @@ export const par = [
   { id: 'par-4', navn: ['Eivind', 'Eirill'] },
 ];
 
-// Forslag i «Hvem tar med hva». Gjestene kan legge til flere selv.
-export const taMedForslag = [
-  'Drikke til deling',
-  'Snacks til bordet',
-];
+// Faste forslag i «Hvem tar med hva». Tom liste: gjestene legger inn alt selv.
+export const taMedForslag = [];
 
 // Avstemminger (valgfritt). Tom liste skjuler seksjonen. Hvert par har én stemme.
 // (Programmet stemmes over for seg, under «Programforslag».)
