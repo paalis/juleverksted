@@ -48,25 +48,10 @@ export const programTyper = [
   { id: 'annet', tekst: 'Annet' },
 ];
 
-// Idéer til verksteder. Vises som hurtigvalg i forslagsskjemaet under Planlegging.
-// «ikon» kan være: krans, hus, kort, stjerne, gran.
-export const aktiviteter = [
-  {
-    ikon: 'krans',
-    tittel: 'Adventskrans',
-    tekst: 'En enkel krans av gran, mose og fire lys. Vi har halmringer og ståltråd til alle.',
-  },
-  {
-    ikon: 'hus',
-    tittel: 'Pepperkakehus',
-    tekst: 'Hvert par bygger ett hus. Vi stiller med ferdig stekte vegger og melisglasur.',
-  },
-  {
-    ikon: 'kort',
-    tittel: 'Julekort',
-    tekst: 'For dem som vil ha en rolig stund: stempler, akvarell og fint papir.',
-  },
-];
+// Faste idéer til verksteder (vises som hurtigvalg i forslagsskjemaet). Tom liste = ingen
+// hurtigvalg, og alt under «Programforslag» kommer fra gjestene selv.
+// Format: { ikon: 'krans' | 'hus' | 'kort' | 'stjerne' | 'gran', tittel: '...', tekst: '...' }
+export const aktiviteter = [];
 
 
 // Gjestelisten (bare fornavn, siden er åpen for alle med lenken). «id» brukes i databasen. Ikke endre id etter at folk har svart.
@@ -81,11 +66,7 @@ export const par = [
 export const taMedForslag = [
   'Drikke til deling',
   'Snacks til bordet',
-  'Ekstra limpistol',
-  'Godteri til pepperkakehus',
-  'Gran og mose til kransene',
-  'Stearinlys',
-]
+];
 
 // Avstemminger (valgfritt). Tom liste skjuler seksjonen. Hvert par har én stemme.
 // (Programmet stemmes over for seg, under «Programforslag».)
