@@ -38,12 +38,14 @@ export default function Bring({ docs, me, store }) {
 
   return (
     <div className="card bring">
-      <p className="bring__count">
-        {plural(items.length, 'ting', 'ting')} på lista, {taken} er tatt.
-      </p>
+      {items.length > 0 && (
+        <p className="bring__count">
+          {plural(items.length, 'ting', 'ting')} på lista, {taken} er tatt.
+        </p>
+      )}
       {!me && <p className="field__hint">Velg hvem dere er øverst på siden for å krysse av.</p>}
       {items.length === 0 ? (
-        <p className="empty">Lista er tom. Legg til det første under.</p>
+        <p className="empty">Ingen har lagt inn noe ennå. Tar dere med noe, skriv det under.</p>
       ) : (
         <ul className={live ? 'list--live' : undefined}>
           {items.map((item) => {

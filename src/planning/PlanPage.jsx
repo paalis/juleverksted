@@ -136,7 +136,7 @@ export default function PlanPage({ unlocked, onUnlock, onLock, me, setMe, store,
           <Section id="forslag" title="Programforslag" intro="Hva skal vi finne på? Foreslå det dere har lyst til, og stjernemerk de andres forslag. Det som får flest stjerner, havner i programmet.">
             <Program docs={data.program.docs} me={me} store={store} />
           </Section>
-          <Section id="ta-med" title="Hvem tar med hva" intro="Kryss av for det dere tar med, eller legg til noe nytt.">
+          <Section id="ta-med" title="Hvem tar med hva" intro="Legg inn det dere tar med, så ser de andre det med en gang.">
             <Bring docs={data.bringlist.docs} me={me} store={store} />
           </Section>
           {avstemminger.length > 0 && (
