@@ -48,7 +48,7 @@ export const programTyper = [
   { id: 'annet', tekst: 'Annet' },
 ];
 
-// Idéer til verksteder. Vises som inspirasjon, og kan foreslås til programmet med ett trykk.
+// Idéer til verksteder. Vises som hurtigvalg i forslagsskjemaet under Planlegging.
 // «ikon» kan være: krans, hus, kort, stjerne, gran.
 export const aktiviteter = [
   {

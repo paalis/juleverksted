@@ -1,4 +1,4 @@
-import { kveld, praktisk, programFast, programTyper, aktiviteter, par } from '../content.js';
+import { kveld, praktisk, programFast, programTyper, par } from '../content.js';
 import { coupleName, mapUrl, timeKey, plural } from '../util.js';
 import { Icon, Garland, Sparkle, Ornament } from './Icons.jsx';
 import Snow from './Snow.jsx';
@@ -177,24 +177,6 @@ export default function InfoPage({ rsvps, forslag, heroKey, onShowLetter }) {
         </section>
 
         <Program forslag={forslag} />
-
-        <section className="section" aria-labelledby="lager">
-          <div className="wrap wrap--wide">
-            <SectionHead id="lager" title="Idéer til verksteder">
-              Noen forslag for å komme i gang. Liker dere en av dem, så stem den frem under Planlegging.
-            </SectionHead>
-            <ul className="activities">
-              {aktiviteter.map((a) => (
-                <li key={a.tittel} className="recipe">
-                  <span className="recipe__tape" aria-hidden="true" />
-                  <span className="activity__icon"><Icon name={a.ikon} size={28} /></span>
-                  <h3>{a.tittel}</h3>
-                  <p>{a.tekst}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
 
         <section className="section" aria-labelledby="gjester">
           <div className="wrap">
